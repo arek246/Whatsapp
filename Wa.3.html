@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مرسل واتساب</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef3f0;--surface:#fff;--ink:#12261d;--muted:#5d7167;--line:#d3dfd8;--brand:#0b6b4d;--brand-ink:#fff;--bubble:#d8f5c8;--chat:#e6dfd3;--done:#8aa095;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--surface:#16261f;--ink:#e6f2ea;--muted:#92a89b;--line:#27403a;--brand:#34c48a;--brand-ink:#06251a;--bubble:#1f5a3c;--chat:#101f19;--done:#5f7a6d}}
+:root[data-theme="dark"]{--bg:#0e1a15;--surface:#16261f;--ink:#e6f2ea;--muted:#92a89b;--line:#27403a;--brand:#34c48a;--brand-ink:#06251a;--bubble:#1f5a3c;--chat:#101f19;--done:#5f7a6d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.7}
+main{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:1.6rem;font-weight:800;margin:4px 0}h2{margin:0 0 8px}
+.sub,.hint{color:var(--muted)}.hint{font-size:.85rem;margin:4px 0 0}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.grid{display:grid;gap:16px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:800px){.grid{grid-template-columns:1fr 1fr}}
+.panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{max-width:520px;width:100%}.logo{font-size:2.4rem}
+label{display:block;font-weight:600;margin:12px 0 4px}
+textarea,input[type=text],input:not([type]),input[type=number],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+textarea{min-height:100px;resize:vertical}
+:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+button,a.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:9px 16px;background:var(--brand);color:var(--brand-ink);cursor:pointer;display:inline-block;text-decoration:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost,a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.sm{padding:3px 10px;font-size:.85rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chat{background:var(--chat);border-radius:12px;padding:14px;margin-top:8px}
+.bubble{background:var(--bubble);border-radius:14px 14px 14px 3px;padding:10px 14px;white-space:pre-wrap;word-break:break-word;max-width:92%}
+.counters{display:flex;gap:8px;margin-top:10px}
+.cnt{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center}
+.cnt b{display:block;font-size:1.5rem;line-height:1.2;color:var(--brand)}.cnt small{color:var(--muted);font-size:.75rem}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.list{margin-top:10px;max-height:440px;overflow-y:auto}
+.item{padding:8px 4px;border-bottom:1px solid var(--line)}
+.item .num{color:var(--muted);font-size:.85rem;direction:ltr;text-align:right}
+.item.sent .nm{color:var(--done);text-decoration:line-through}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}.acts select{width:auto;padding:3px 8px;font-size:.85rem}
+.empty{color:var(--muted);text-align:center;padding:20px 0}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600}
+.terms{max-height:46vh;overflow-y:auto;background:var(--bg);border-radius:10px;padding:8px 14px;font-size:.92rem}
+.chk{display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+<section id="gate" class="center" hidden><div class="card"><h2>إخلاء المسؤولية وإرشادات تجنب الحظر</h2>
+<div class="terms">
+<p>هذه الأداة مستقلة وغير تابعة لواتساب. هي تجهّز الرسالة فقط، وأنت من يضغط «إرسال» داخل واتساب.</p>
+<p><b>نحن غير مسؤولين عن أي حظر أو تقييد يصيب حسابك على واتساب، والمسؤولية عليك بالكامل.</b> ولا نضمن عدم الحظر، لكن هذه الممارسات تقلل المخاطر:</p>
+<ul>
+<li>راسل فقط من يعرفك أو وافق على استلام رسائلك.</li>
+<li>التزم بحد يومي صغير (٥ إلى ١٥ رقماً) ووزّع الإرسال على ساعات اليوم.</li>
+<li>خصّص الرسالة بالاسم، وتجنب إرسال نص متطابق لغرباء.</li>
+<li>أضف طريقة للإيقاف مثل «للإيقاف اكتب: إيقاف» والتزم بها.</li>
+<li>تجنب الروابط والعروض المكثفة في أول رسالة.</li>
+<li>توقف فوراً إذا وصلتك شكاوى أو حظر من المستلمين.</li>
+<li>التزم بشروط واتساب وقوانين بلدك.</li>
+</ul></div>
+<label class="chk"><input type="checkbox" id="agree"> قرأت ما سبق وأوافق عليه</label>
+<div class="tools"><button id="ok" disabled>موافق ومتابعة</button><button class="ghost" id="no">لا أوافق</button></div>
+<p class="hint" id="nomsg"></p></div></section>
+
+<main id="app" hidden>
+<div class="top"><h1>مرسل واتساب</h1></div>
+<div class="tabs" id="tabs"></div>
+<div class="grid">
+<section class="panel">
+<label for="lname">اسم القائمة</label><input id="lname" maxlength="40">
+<label for="msg">رسالة هذه القائمة</label><textarea id="msg"></textarea>
+<p class="hint">استخدم {الاسم} ليُستبدل باسم كل شخص.</p>
+<div class="row">
+<div><label for="per">عدد الرسائل يومياً</label><select id="per"><option value="5">٥ أرقام</option><option value="10">١٠ أرقام</option><option value="15">١٥ رقماً</option></select></div>
+<div><label for="src">دفعة اليوم من</label><select id="src"><option value="new">جدد (لم يُرسل لهم)</option><option value="old">سبق الإرسال لهم</option></select></div>
+</div>
+<label for="cc">كود الدولة (السودان 249)</label><input id="cc" inputmode="numeric" dir="ltr">
+<details id="addbox" open><summary>إضافة أرقام لهذه القائمة</summary>
+<label for="nums">الأرقام</label>
+<textarea id="nums" dir="ltr" placeholder="أحمد, 0912345678&#10;912345678&#10;249923456789"></textarea>
+<p class="hint">بالصفر أو بدونه، يُحذف الصفر ويُضاف كود الدولة تلقائياً ويُتحقق من صحة كل رقم. الاسم اختياري قبل الرقم بفاصلة.</p>
+<div class="tools"><button id="add">إضافة</button></div><p class="hint" id="addmsg"></p></details>
+<details><summary>نسخة احتياطية في ملف</summary>
+<div class="tools"><button id="fsave">حفظ</button><button class="ghost" id="fopen">فتح ملف</button><input type="file" id="ffile" accept=".json,application/json" hidden></div>
+<p class="hint" id="fstat"></p></details>
+</section>
+<section class="panel">
+<strong>معاينة الرسالة</strong>
+<div class="chat"><div class="bubble" id="prev"></div></div>
+<div class="counters" id="stats"></div>
+<div style="margin-top:14px"><strong id="today"></strong></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="list" id="list"></div>
+<details><summary id="allsum"></summary><div class="list" id="all"></div>
+<div class="tools"><button class="ghost sm" id="reset">إعادة هذه القائمة لغير مُرسَل</button></div></details>
+</section>
+</div>
+</main>
+<script>
+var user=null,K='',S=null,editP=null,syncT;
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function show(id){['gate','app'].forEach(function(x){$(x).hidden=x!==id})}
+function agreed(){try{return localStorage.getItem('wa-ok-'+user.uid)==='1'}catch(e){return false}}
+function enter(u){user=u;if(agreed())go();else show('gate')}
+function go(){show('app');boot()}
+enter({uid:'local'});
+$('agree').onchange=function(){$('ok').disabled=!this.checked};
+$('ok').onclick=function(){try{localStorage.setItem('wa-ok-'+user.uid,'1')}catch(e){}go()};
+$('no').onclick=function(){$('nomsg').textContent='لا يمكن استخدام الأداة بدون الموافقة.';};
+
+function def(){return{cur:0,perDay:10,src:'new',cc:'249',lists:['قائمة ١','قائمة ٢','قائمة ٣'].map(function(n){return{name:n,msg:'مرحباً {الاسم}، أتمنى تكون بخير 🌿',contacts:[],batch:{date:'',phones:[]}}})}}
+function load(){
+  S=def();
+  try{var d=JSON.parse(localStorage.getItem(K)||'null');
+    if(d){for(var k in d)S[k]=d[k]}
+    else{var o=JSON.parse(localStorage.getItem('wa-sender-v2')||'null');
+      if(o&&o.contacts){S.lists[0].contacts=o.contacts.map(function(c){return{name:c.name,phone:c.phone,sentAt:c.sentAt}});S.lists[0].msg=o.msg||S.lists[0].msg}}
+  }catch(e){}
+  if([5,10,15].indexOf(S.perDay)<0)S.perDay=10;
+  if(!S.cur||S.cur>2)S.cur=0
+}
+function save(){
+  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  try{if(window.Android&&Android.hasFile()){clearTimeout(syncT);syncT=setTimeout(function(){Android.save(JSON.stringify(S))},800)}}catch(e){}
+}
+function L(){return S.lists[S.cur]}
+function fnd(l,p){return l.contacts.filter(function(c){return c.phone===p})[0]}
+function txt(l,c){return l.msg.replace(/\{الاسم\}/g,c.name||'')}
+function makeBatch(l){
+  var t=today();
+  if(l.batch.date!==t)l.batch={date:t,phones:[]};
+  l.batch.phones=l.batch.phones.filter(function(p){return fnd(l,p)});
+  var pool=l.contacts.filter(function(c){return S.src==='old'?(c.sentAt&&c.sentAt<t):!c.sentAt});
+  if(S.src==='old')pool.sort(function(a,b){return a.sentAt<b.sentAt?-1:1});
+  pool.forEach(function(c){if(l.batch.phones.length<S.perDay&&l.batch.phones.indexOf(c.phone)<0)l.batch.phones.push(c.phone)})
+}
+function rebatch(){S.lists.forEach(function(l){l.batch.phones=l.batch.phones.filter(function(p){var c=fnd(l,p);return c&&c.sentAt===today()});makeBatch(l)})}
+function norm(raw){
+  var cc=S.cc.replace(/\D/g,'')||'249',p=raw.replace(/\D/g,'');
+  if(p.indexOf('00')===0)return p.slice(2);
+  if(p.charAt(0)==='0')return cc+p.replace(/^0+/,'');
+  if(p.indexOf(cc)===0&&p.length>=cc.length+8)return p;
+  return cc+p
+}
+function valid(p){return p.indexOf('249')===0?/^249[19]\d{8}$/.test(p):/^\d{8,15}$/.test(p)}
+function add(){
+  var l=L(),a=0,d=0,bad=[];
+  $('nums').value.split('\n').map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){
+    var p=x.split(/[,،;\t]/),name='',raw=x;
+    if(p.length>1){name=p[0].trim();raw=p.slice(1).join('')}
+    var ph=norm(raw);
+    if(!valid(ph)){bad.push(x);return}
+    if(S.lists.some(function(q){return fnd(q,ph)})){d++;return}
+    l.contacts.push({name:name,phone:ph,sentAt:null});a++
+  });
+  $('nums').value=bad.join('\n');
+  $('addmsg').textContent='أُضيف '+a+(d?' • مكرر '+d:'')+(bad.length?' • غير صالح '+bad.length+' (تركتها في الخانة لتصحيحها)':'');
+  makeBatch(l);save();render()
+}
+function move(c,i){
+  var l=L(),t=S.lists[i];if(!t)return;
+  l.contacts=l.contacts.filter(function(x){return x!==c});t.contacts.push(c);
+  l.batch.phones=l.batch.phones.filter(function(p){return p!==c.phone});
+  makeBatch(l);makeBatch(t);save();render()
+}
+function row(c,l,isBatch){
+  var d=el('div','item'+(c.sentAt?' sent':'')),n;
+  if(editP===c.phone){
+    n=el('input');n.value=c.name||'';n.placeholder='اسم صاحب الرقم';
+    var fin=function(){c.name=n.value.trim();editP=null;save();render()};
+    n.onkeydown=function(e){if(e.key==='Enter')fin()};n.onblur=fin;setTimeout(function(){n.focus()},0)
+  }else{n=el('div','nm',c.name||'بدون اسم')}
+  var p=el('div','num','+'+c.phone+(c.sentAt?' • '+(c.sentAt===today()?'أُرسلت اليوم':c.sentAt):''));
+  d.appendChild(n);d.appendChild(p);
+  var a=el('div','acts');
+  if(isBatch){
+    var s=el('a','btn'+(c.sentAt?' ghost':''),c.sentAt?'إعادة الإرسال':'إرسال');
+    s.href='https://wa.me/'+c.phone+'?text='+encodeURIComponent(txt(l,c));s.target='_blank';s.rel='noopener noreferrer';
+    s.onclick=function(){c.sentAt=today();save();setTimeout(render,400)};a.appendChild(s)
+  }
+  var e=el('button','ghost sm','✎ تسمية');e.onclick=function(){editP=c.phone;render()};a.appendChild(e);
+  var m=el('select','mv');m.innerHTML='<option>نقل إلى…</option>';
+  S.lists.forEach(function(q,i){if(i!==S.cur){var o=el('option','',q.name);o.value=i;m.appendChild(o)}});
+  m.onchange=function(){move(c,+m.value)};a.appendChild(m);
+  if(!isBatch){var x=el('button','ghost sm','حذف');x.onclick=function(){l.contacts=l.contacts.filter(function(k){return k!==c});makeBatch(l);save();render()};a.appendChild(x)}
+  d.appendChild(a);return d
+}
+function render(){
+  var l=L(),T=$('tabs');T.innerHTML='';
+  S.lists.forEach(function(q,i){var b=el('button','ghost sm'+(i===S.cur?' on':''),q.name+' ('+q.contacts.length+')');b.onclick=function(){S.cur=i;save();render()};T.appendChild(b)});
+  if(document.activeElement!==$('lname'))$('lname').value=l.name;
+  if(document.activeElement!==$('msg'))$('msg').value=l.msg;
+  $('prev').textContent=txt(l,l.contacts[0]||{name:'أحمد'});
+  var B=$('list');B.innerHTML='';
+  var batch=l.batch.phones.map(function(p){return fnd(l,p)}).filter(Boolean);
+  if(!l.contacts.length)B.innerHTML='<div class="empty">القائمة فاضية. أضف أرقاماً من الجانب.</div>';
+  else if(!batch.length)B.innerHTML='<div class="empty">لا توجد أرقام لدفعة اليوم 🎉</div>';
+  batch.forEach(function(c){B.appendChild(row(c,l,true))});
+  var done=batch.filter(function(c){return c.sentAt===today()}).length,tot=l.contacts.length,sent=l.contacts.filter(function(c){return c.sentAt}).length,left=tot-sent;
+  $('fill').style.width=(batch.length?done/batch.length*100:0)+'%';
+  $('today').textContent='رسائل اليوم ('+done+' من '+batch.length+')';
+  var S2=$('stats');S2.innerHTML='';
+  [[sent,'أُرسل لهم (من '+tot+')'],[left,'متبقي'],[Math.ceil(left/S.perDay),'يوم يكفي']].forEach(function(x){var s=el('div','cnt');s.appendChild(el('b','',x[0]));s.appendChild(el('small','',x[1]));S2.appendChild(s)});
+  var A=$('all');A.innerHTML='';l.contacts.forEach(function(c){A.appendChild(row(c,l,false))});
+  $('allsum').textContent='كل أرقام «'+l.name+'» ('+tot+')'
+}
+function boot(){
+  K='wa-sender-v3-'+user.uid;load();
+  $('per').value=S.perDay;$('src').value=S.src;$('cc').value=S.cc;
+  S.lists.forEach(makeBatch);
+  try{if(window.Android&&Android.hasFile())fstat('الملف مرتبط ✓ ويتحدث تلقائياً.')}catch(e){}
+  save();render()
+}
+$('lname').oninput=function(){L().name=this.value;save();render()};
+$('msg').oninput=function(){L().msg=this.value;save();render()};
+$('per').onchange=function(){S.perDay=+this.value;rebatch();save();render()};
+$('src').onchange=function(){S.src=this.value;rebatch();save();render()};
+$('cc').oninput=function(){S.cc=this.value;save()};
+$('add').onclick=add;
+$('reset').onclick=function(){L().contacts.forEach(function(c){c.sentAt=null});L().batch.phones=[];makeBatch(L());save();render()};
+
+function fstat(m){$('fstat').textContent=m}
+function stamp(){return new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}
+window.onFileSaved=function(ok,m){fstat(ok?'تم الحفظ في الملف ✓ '+stamp():'تعذر الحفظ: '+m)};
+window.onFileLoaded=function(t){try{var d=JSON.parse(t);if(!d.lists)throw 0;S=d;if([5,10,15].indexOf(S.perDay)<0)S.perDay=10;$('per').value=S.perDay;$('src').value=S.src||'new';$('cc').value=S.cc||'249';S.lists.forEach(makeBatch);save();render();fstat('تم تحميل البيانات ✓')}catch(e){fstat('الملف غير صالح')}};
+$('fsave').onclick=function(){
+  if(window.Android){Android.save(JSON.stringify(S));return}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));
+  a.download='WhatsAppSender-data.json';document.body.appendChild(a);a.click();a.remove();fstat('تم تنزيل الملف في التنزيلات ✓ '+stamp())
+};
+$('fopen').onclick=function(){if(window.Android)Android.openFile();else $('ffile').click()};
+$('ffile').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){window.onFileLoaded(r.result)};r.readAsText(f);this.value=''};
+</script>
+</body>
+</html>
